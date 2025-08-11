@@ -1,0 +1,17 @@
+<div class = "m-5">
+  <h1 class="text-align-center">New Game</h1>
+  <div class="d-flex justify-content-between col-sm-6 mx-auto">
+    <% @letters.each do |letter|%>
+    <p class="bg-primary m-2 p-4 text-white fw-bold"><%= letter.capitalize %> </p>
+    <% end %>
+  </div>
+  <div>
+    <p>What is the longest word you can imagine?</p>
+    <form action="score" method="POST" data-turbo="false">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <input id="letters" name="letters" type="hidden" value=<%=@letters.join%> />
+      <input type="text" name="user_input" placeholder="Type your word">
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+</div>
